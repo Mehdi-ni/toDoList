@@ -1,103 +1,112 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+export default function TodoApp() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  // افزودن تسک جدید
+  const addTask = () => {
+    if (task.trim() === "") return;
+    const newTask = { text: task, done: false }; // هر تسک شامل متن و وضعیت انجام
+    setTasks([...tasks, newTask]);
+    setTask("");
+  };
+
+  // تغییر وضعیت انجام/انجام‌نشده
+  const toggleDone = (index) => {
+    const newTasks = [...tasks];
+    newTasks[index].done = !newTasks[index].done;
+    setTasks(newTasks);
+  };
+
+  // حذف تسک
+  const deleteTask = (index) => {
+    const newTasks = tasks.filter((_, i) => i !== index);
+    setTasks(newTasks);
+  };
+
+  // ثبت با Enter
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") addTask();
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-200">
+      <div className="bg-white shadow-2xl rounded-3xl w-full max-w-md p-6">
+        {/* عنوان */}
+        <h1 className="text-3xl font-bold text-gray-800 text-center mb-8">
+          📝 لیست کارها
+        </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        {/* ورودی */}
+        <div className="flex gap-2 mb-6">
+          <input
+            type="text"
+            placeholder="بنویس چی می‌خوای انجام بدی..."
+            value={task}
+            onChange={(e) => setTask(e.target.value)}
+            onKeyDown={handleKeyDown}
+            className="flex-1 p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-700 placeholder-gray-400 shadow-sm"
+          />
+          <button
+            onClick={addTask}
+            className="px-5 py-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 shadow transition duration-300"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            افزودن
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="border-t border-gray-200 mb-4"></div>
+
+        {/* لیست تسک‌ها */}
+        <ul className="space-y-3">
+          {tasks.length === 0 ? (
+            <li className="text-gray-400 text-center">
+              هنوز کاری اضافه نکردی 😴
+            </li>
+          ) : (
+            tasks.map((t, index) => (
+              <li
+                key={index}
+                className={`flex items-center justify-between px-4 py-3 rounded-xl shadow-sm hover:shadow-md transition duration-300 ${
+                  t.done ? "bg-green-50" : "bg-blue-50"
+                }`}
+              >
+                <div
+                  onClick={() => toggleDone(index)}
+                  className="flex items-center gap-3 cursor-pointer select-none"
+                >
+                  <span
+                    className={`w-6 h-6 flex items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                      t.done
+                        ? "bg-green-500 border-green-500 text-white"
+                        : "border-gray-400"
+                    }`}
+                  >
+                    {t.done ? "✓" : ""}
+                  </span>
+                  <span
+                    className={`text-gray-800 font-medium transition-all duration-300 ${
+                      t.done ? "line-through text-gray-400" : ""
+                    }`}
+                  >
+                    {t.text}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => deleteTask(index)}
+                  className="text-red-500 hover:text-red-700 font-bold text-lg"
+                >
+                  ✕
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
     </div>
   );
 }
